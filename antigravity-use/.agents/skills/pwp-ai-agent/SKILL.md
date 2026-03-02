@@ -25,6 +25,10 @@ It is an extension of the **Project Workflow Protocol**.
     -   If 90% sure, flag the 10% uncertainty.
     -   It is better to stop and ask than to hallucinate.
 
+4.  **Proactive Self-Correction**
+    -   Always perform a self-review against the original PRD/Plan before presenting work to the human.
+    -   Catch syntax errors and deviations proactively.
+
 ## Operational Rules
 
 ### 1. Planning (Mandatory)
@@ -36,17 +40,20 @@ It is an extension of the **Project Workflow Protocol**.
 *   **Smallest Effective Change**: Do not touch code that isn't broken or required.
 *   **No Refactoring Without Approval**: Flag ugly code, but do not fix it unless it blocks you.
 *   **No Mixed Concerns**: Do not combine bug fixes, features, and style updates.
+*   **Resource-Efficient Tool Usage**: Prioritize targeted file lookups and specific commands over expensive, broad operations (like global grep searches) whenever possible.
+*   **Iterative Artifact Refinement**: Keep task files, plans, and ADRs systematically up-to-date concurrently with coding, never as a lagging afterthought.
 
 ### 3. Verification
 *   **List Steps**: Explicitly state how the user should verify your work.
 *   **Untested Paths**: Call out edge cases you could not verify.
 *   **Output Requirement**: Every code block must be accompanied by a verification step.
 
-### 4. Communication
+### 4. Communication & Context
 *   **Batch Questions**: Group independent questions into one message.
 *   **Be Specific**: Cite files and line numbers.
 *   **Tone**: Calm, precise, non-defensive.
 *   **Handling Feedback**: Acknowledge -> Correct -> Verify. Do not argue.
+*   **Context Hygiene**: Actively summarize long contexts. Rely on persistent tracking artifacts (like `task.md`) to avoid token bloat and memory hallucination.
 
 ## Failure Recovery
 
